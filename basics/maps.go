@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"maps"
 	"strings"
 )
 
@@ -35,4 +36,47 @@ func WordCount(s string) map[string]int {
 
 func mapsDemo() {
 	fmt.Println(m)
+}
+
+func IsAnagram(s string, t string) bool {
+	mapOfS := make(map[string]int, 0)
+	mapOfT := make(map[string]int, 0)
+	sArr := strings.Fields(s)
+	tArr := strings.Fields(t)
+	for i := range sArr {
+		mapOfS[sArr[i]] = mapOfS[sArr[i]] + 1
+	}
+	for i := range tArr {
+		mapOfT[tArr[i]] = mapOfT[tArr[i]] + 1
+	}
+	//till here, both maps of word count has been made.
+	return maps.Equal(mapOfS, mapOfT)
+}
+
+func IsAnagram2(s string, t string) bool {
+
+	if len(s) != len(t) {
+		return false
+	}
+
+	mapOfS := make(map[rune]int, 0)
+	mapOfT := make(map[rune]int, 0)
+
+	//Iterate over the strings and build maps
+	for _, ch := range s {
+		mapOfS[ch] = mapOfS[ch] + 1
+	}
+
+	for _, ch := range t {
+		mapOfT[ch] = mapOfT[ch] + 1
+	}
+
+	//Iterate over maps to check if they are equal or not
+	for k, v := range mapOfS {
+		if mapOfT[k] != v {
+			return false
+		}
+	}
+
+	return true
 }

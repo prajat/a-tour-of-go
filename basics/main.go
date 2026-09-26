@@ -75,4 +75,6 @@ func main() {
 	funcDemo()
 	methodsDemo()
 	interfacesDemo()
+	fmt.Println(IsAnagram("racecar", "carrace"))
+	fmt.Println(IsAnagram2("racecar", "carrace"))
 }
